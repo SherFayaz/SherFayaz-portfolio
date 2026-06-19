@@ -1,0 +1,23 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.4rem; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem; position: relative; overflow: hidden;
+}
+.card::before {
+  content: '"'; position: absolute; top: 0.8rem; right: 1.2rem;
+  font-size: 5.5rem; color: rgba(124,92,252,0.09);
+  font-family: Georgia, serif; line-height: 1; pointer-events: none;
+}
+.text {
+  color: var(--muted); font-size: 0.88rem; line-height: 1.85;
+  font-style: italic; margin-bottom: 1.5rem;
+}
+.author { display: flex; align-items: center; gap: 0.8rem; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--green));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.88rem; color: #fff; flex-shrink: 0;
+}
+.name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+.role { font-size: 0.73rem; color: var(--muted); }

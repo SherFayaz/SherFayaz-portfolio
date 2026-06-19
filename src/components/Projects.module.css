@@ -1,0 +1,61 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.8rem;
+  display: flex; flex-direction: column;
+  transition: border-color 0.25s, transform 0.25s;
+  overflow: hidden;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+/* ── IMAGE CONTAINER ── */
+.imageContainer {
+  position: relative; width: 100%; height: 180px;
+  margin: -1.8rem -1.8rem 1.2rem -1.8rem;
+  overflow: hidden; border-radius: 16px 16px 0 0;
+  background: linear-gradient(135deg, rgba(124,92,252,0.1), rgba(34,211,165,0.05));
+}
+.projectImage {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.imageOverlay {
+  position: absolute; inset: 0;
+  background: rgba(10,10,15,0.85);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.25s; cursor: pointer;
+  color: var(--accent2); font-weight: 600;
+}
+.imageContainer:hover .imageOverlay { opacity: 1; }
+
+/* ── ICON BOX ── */
+.iconBox {
+  width: 100%; height: 180px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(124,92,252,0.18), rgba(34,211,165,0.08));
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem; margin-bottom: 1.2rem; cursor: pointer;
+  transition: all 0.25s;
+}
+.iconBox:hover, .iconBox.hovered {
+  border-color: var(--accent2); background: linear-gradient(135deg, rgba(124,92,252,0.25), rgba(34,211,165,0.12));
+}
+.icon {
+  font-size: 2.4rem;
+}
+.uploadHint {
+  font-size: 0.75rem; color: var(--accent2); opacity: 0;
+  transition: opacity 0.25s;
+}
+.iconBox:hover .uploadHint, .iconBox.hovered .uploadHint { opacity: 1; }
+
+/* ── TEXT ── */
+.name { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.55rem; }
+.desc { color: var(--muted); font-size: 0.83rem; line-height: 1.75; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+.tag {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  color: var(--green); background: rgba(34,211,165,0.07);
+  border: 1px solid rgba(34,211,165,0.2);
+  padding: 0.18rem 0.55rem; border-radius: 4px;
+}
